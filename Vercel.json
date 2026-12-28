@@ -2,7 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "framework": null,
-  "public": true,
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
@@ -23,8 +22,5 @@
         { "key": "X-Frame-Options",        "value": "SAMEORIGIN" }
       ]
     }
-  ],
-  "rewrites": [
-    { "source": "/api/prime", "destination": "/api/prime.js" }
   ]
 }
