@@ -1,0 +1,7 @@
+{
+  "name": "prime-store",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
