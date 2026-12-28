@@ -6,6 +6,13 @@ const UPSTREAM = 'https://www.freefiremania.com.br/paginas/ajax-loja-prime.php';
 const REGIONS = new Set(['VN','BR','SAC','NA','US','EUROPE','RU','IND','PK','BD','SG','ID','TH','TW','ME']);
 const EDITION_RE = /^\d{1,2}-20\d{2}$/;
 const TIMEOUT_MS = 20000;
+const REGION_LANGUAGE = {
+  VN: 'vi',
+  BR: 'pt',
+  SAC: 'pt',
+  NA: 'en', US: 'en', EUROPE: 'en', RU: 'en', IND: 'en',
+  PK: 'en', BD: 'en', SG: 'en', ID: 'en', TH: 'en', TW: 'en', ME: 'en'
+};
 
 async function fetchWithTimeout(url, options, ms){
   const controller = new AbortController();
@@ -26,10 +33,10 @@ module.exports = async function handler(req, res){
   const q = req.query || {};
   const data = typeof q.data === 'string' ? q.data.trim() : '';
   const regiao = typeof q.regiao === 'string' ? q.regiao.trim().toUpperCase() : '';
-  const lang = typeof q.lang === 'string' ? q.lang.trim().toLowerCase() : 'en';
+  const requestedLang = typeof q.lang === 'string' ? q.lang.trim().toLowerCase() : '';
   if(!EDITION_RE.test(data)) return res.status(400).json({success:false,error:'Tham số data không hợp lệ (MM-YYYY).'});
   if(!REGIONS.has(regiao)) return res.status(400).json({success:false,error:'Tham số regiao không hợp lệ.'});
-  const safeLang = ['vi','pt','en'].includes(lang) ? lang : 'en';
+  // Ngôn ngữ được quyết định từ máy chủ để tránh giao diện và dữ liệu lệch ngôn ngữ.\n  const safeLang = REGION_LANGUAGE[regiao] || 'en';
 
   const url = new URL(UPSTREAM);
   url.searchParams.set('data', data);
@@ -41,7 +48,7 @@ module.exports = async function handler(req, res){
       method: 'GET', redirect: 'follow',
       headers: {
         'Accept': 'application/json, text/javascript, text/html, */*; q=0.01',
-        'Accept-Language': 'en-US,en;q=0.9,vi;q=0.8',
+        'Accept-Language': safeLang === 'vi' ? 'vi-VN,vi;q=0.9,en;q=0.7' : safeLang === 'pt' ? 'pt-BR,pt;q=0.9,en;q=0.7' : 'en-US,en;q=0.9',
         'X-Requested-With': 'XMLHttpRequest',
         'Referer': 'https://www.freefiremania.com.br/',
         'Origin': 'https://www.freefiremania.com.br',
