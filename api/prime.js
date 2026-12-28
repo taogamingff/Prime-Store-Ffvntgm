@@ -33,10 +33,11 @@ module.exports = async function handler(req, res){
   const q = req.query || {};
   const data = typeof q.data === 'string' ? q.data.trim() : '';
   const regiao = typeof q.regiao === 'string' ? q.regiao.trim().toUpperCase() : '';
-  const requestedLang = typeof q.lang === 'string' ? q.lang.trim().toLowerCase() : '';
   if(!EDITION_RE.test(data)) return res.status(400).json({success:false,error:'Tham số data không hợp lệ (MM-YYYY).'});
   if(!REGIONS.has(regiao)) return res.status(400).json({success:false,error:'Tham số regiao không hợp lệ.'});
-  // Ngôn ngữ được quyết định từ máy chủ để tránh giao diện và dữ liệu lệch ngôn ngữ.\n  const safeLang = REGION_LANGUAGE[regiao] || 'en';
+  // Free Fire Mania endpoint được gọi bằng lang=en (đúng định dạng URL gốc).
+  // Ngôn ngữ giao diện được xử lý riêng ở index.html theo máy chủ đã chọn.
+  const safeLang = 'en';
 
   const url = new URL(UPSTREAM);
   url.searchParams.set('data', data);
@@ -48,7 +49,7 @@ module.exports = async function handler(req, res){
       method: 'GET', redirect: 'follow',
       headers: {
         'Accept': 'application/json, text/javascript, text/html, */*; q=0.01',
-        'Accept-Language': safeLang === 'vi' ? 'vi-VN,vi;q=0.9,en;q=0.7' : safeLang === 'pt' ? 'pt-BR,pt;q=0.9,en;q=0.7' : 'en-US,en;q=0.9',
+        'Accept-Language': 'en-US,en;q=0.9',
         'X-Requested-With': 'XMLHttpRequest',
         'Referer': 'https://www.freefiremania.com.br/',
         'Origin': 'https://www.freefiremania.com.br',
