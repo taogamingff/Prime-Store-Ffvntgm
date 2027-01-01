@@ -516,7 +516,7 @@ footer b{color:var(--gold); letter-spacing:1.6px}
 <header>
   <div class="brand-line"><span class="flame">🔥</span> TÁO GAMING VN</div>
   <h1>FREE FIRE <span class="hl">PRIME STORE</span></h1>
-  <p class="subtitle" data-i18n="subtitle">Tra cứu vật phẩm Prime theo máy chủ &amp; phiên bản</p>
+  <p class="subtitle" data-i18n="subtitle">Tra cứu vật phẩm Prime theo máy chủ &amp; Tháng/Năm</p>
 </header>
 
 <main class="wrap">
@@ -544,10 +544,11 @@ footer b{color:var(--gold); letter-spacing:1.6px}
       </div>
     </div>
     <div class="field">
-      <label for="edition" data-i18n="editionLabel">Phiên bản</label>
+      <label for="edition" data-i18n="editionLabel">Tháng/Năm</label>
       <div class="select-wrap">
         <select id="edition">
-          <option value="12-2026" selected>Tháng 12 / 2026</option>
+          <option value="1-2027" selected>Tháng 1 / 2027</option>
+          <option value="12-2026">Tháng 12 / 2026</option>
           <option value="11-2026">Tháng 11 / 2026</option>
           <option value="10-2026">Tháng 10 / 2026</option>
           <option value="9-2026">Tháng 9 / 2026</option>
@@ -563,7 +564,7 @@ footer b{color:var(--gold); letter-spacing:1.6px}
   </section>
 
   <p class="intro" data-i18n="intro">
-    Danh sách vật phẩm trong vòng quay Prime Store. Chọn máy chủ và phiên bản để xem hình ảnh,
+    Danh sách vật phẩm trong vòng quay Prime Store. Chọn máy chủ và Tháng/Năm để xem hình ảnh,
     tên vật phẩm cùng giá Kim Cương. <b>Lưu ý:</b> tính năng xem chi tiết vật phẩm đã bị tắt.
   </p>
 
@@ -575,7 +576,7 @@ footer b{color:var(--gold); letter-spacing:1.6px}
   <div id="results" class="loading">Đang tải dữ liệu từ máy chủ...</div>
 
   <aside class="info">
-    <strong data-i18n="notice">Lưu ý:</strong> <span data-i18n="noticeText">Vật phẩm và giá Kim Cương được lấy từ dữ liệu API Free Fire Mania thông qua proxy nội bộ. Nội dung có thể thay đổi theo từng máy chủ hoặc phiên bản. Hãy kiểm tra kỹ trước khi sử dụng Kim Cương.</span>
+    <strong data-i18n="notice">Lưu ý:</strong> <span data-i18n="noticeText">Vật phẩm và giá Kim Cương được lấy từ dữ liệu API Free Fire thông qua proxy nội bộ. Nội dung có thể thay đổi theo từng máy chủ hoặc Tháng/Năm. Hãy kiểm tra kỹ trước khi sử dụng Kim Cương.</span>
   </aside>
 </main>
 
@@ -602,13 +603,13 @@ const REGION_LANGUAGE = {
 
 const TEXT = {
   vi: {
-    subtitle:'Tra cứu vật phẩm Prime theo máy chủ & phiên bản',
-    regionLabel:'Máy chủ', editionLabel:'Phiên bản', itemsTitle:'Vật phẩm Prime',
-    intro:'Danh sách vật phẩm trong vòng quay Prime Store. Chọn máy chủ và phiên bản để xem hình ảnh, tên vật phẩm cùng giá Kim Cương. Lưu ý: tính năng xem chi tiết vật phẩm đã bị tắt.',
-    notice:'Lưu ý:', noticeText:'Vật phẩm và giá Kim Cương được lấy từ dữ liệu API Free Fire Mania thông qua proxy nội bộ. Nội dung có thể thay đổi theo từng máy chủ hoặc phiên bản. Hãy kiểm tra kỹ trước khi sử dụng Kim Cương.',
+    subtitle:'Tra cứu vật phẩm Prime theo máy chủ & Tháng/Năm',
+    regionLabel:'Máy chủ', editionLabel:'Tháng/Năm', itemsTitle:'Vật phẩm Prime',
+    intro:'Danh sách vật phẩm trong vòng quay Prime Store. Chọn máy chủ và Tháng/Năm để xem hình ảnh, tên vật phẩm cùng giá Kim Cương. Lưu ý: tính năng xem chi tiết vật phẩm đã bị tắt.',
+    notice:'Lưu ý:', noticeText:'Vật phẩm và giá Kim Cương được lấy từ dữ liệu API Free Fire thông qua proxy nội bộ. Nội dung có thể thay đổi theo từng máy chủ hoặc Tháng/Năm. Hãy kiểm tra kỹ trước khi sử dụng Kim Cương.',
     loading:'Đang tải dữ liệu từ máy chủ...', syncing:'ĐANG ĐỒNG BỘ', fetching:'Đang lấy dữ liệu...',
-    connected:'ĐÃ ĐỒNG BỘ DỮ LIỆU', connectionError:'KHÔNG THỂ KẾT NỐI API',
-    retry:'Hệ thống sẽ tự thử kết nối lại.', empty:'Chưa có vật phẩm cho máy chủ hoặc phiên bản đã chọn.',
+    connected:'ĐÃ ĐỒNG BỘ DỮ LIỆU', connectionError:'LỖI KIỂM TRA THÔNG TIN',
+    retry:'Hệ thống sẽ tự thử kết nối lại.', empty:'Chưa có vật phẩm cho máy chủ hoặc Tháng/Năm đã chọn.',
     count:n=>`${n} VẬT PHẨM`, loadingCount:'ĐANG TẢI', itemFallback:'Vật phẩm Free Fire',
     online:'Đã kết nối mạng', offline:'Mất kết nối mạng — đang chờ kết nối lại', disclaimer:'Trang thông tin do cộng đồng xây dựng. Không phải website chính thức của Garena.'
   },
@@ -616,7 +617,7 @@ const TEXT = {
     subtitle:'Browse Prime items by server and edition',
     regionLabel:'Server', editionLabel:'Edition', itemsTitle:'Prime Items',
     intro:'Prime Store item list. Select a server and edition to view item images, original names and Diamond prices. Note: item detail viewing is disabled.',
-    notice:'Notice:', noticeText:'Items and Diamond prices are provided by the Free Fire Mania API through an internal proxy. Content may vary by server or edition. Check carefully before spending Diamonds.',
+    notice:'Notice:', noticeText:'Items and Diamond prices are provided by the Free Fire API through an internal proxy. Content may vary by server or edition. Check carefully before spending Diamonds.',
     loading:'Loading data from server...', syncing:'SYNCING', fetching:'Fetching data...',
     connected:'DATA SYNCED', connectionError:'API CONNECTION FAILED',
     retry:'The system will retry automatically.', empty:'No items are available for the selected server or edition.',
@@ -627,7 +628,7 @@ const TEXT = {
     subtitle:'Consulte itens Prime por servidor e edição',
     regionLabel:'Servidor', editionLabel:'Edição', itemsTitle:'Itens Prime',
     intro:'Lista de itens da Prime Store. Selecione um servidor e uma edição para ver imagens, nomes originais e preços em Diamantes. Observação: a visualização detalhada dos itens está desativada.',
-    notice:'Aviso:', noticeText:'Os itens e preços em Diamantes são fornecidos pela API Free Fire Mania por meio de um proxy interno. O conteúdo pode variar conforme o servidor ou a edição. Confira antes de usar Diamantes.',
+    notice:'Aviso:', noticeText:'Os itens e preços em Diamantes são fornecidos pela API Free Fire por meio de um proxy interno. O conteúdo pode variar conforme o servidor ou a edição. Confira antes de usar Diamantes.',
     loading:'Carregando dados do servidor...', syncing:'SINCRONIZANDO', fetching:'Buscando dados...',
     connected:'DADOS SINCRONIZADOS', connectionError:'FALHA NA CONEXÃO COM A API',
     retry:'O sistema tentará conectar novamente automaticamente.', empty:'Não há itens para o servidor ou edição selecionados.',
@@ -672,7 +673,7 @@ function applyLanguage(){
   });
   document.querySelector('.intro').innerHTML =
     currentLanguage === 'vi'
-      ? 'Danh sách vật phẩm trong vòng quay Prime Store. Chọn máy chủ và phiên bản để xem hình ảnh, tên vật phẩm cùng giá Kim Cương. <b>Lưu ý:</b> tính năng xem chi tiết vật phẩm đã bị tắt.'
+      ? 'Danh sách vật phẩm trong vòng quay Prime Store. Chọn máy chủ và Tháng/Năm để xem hình ảnh, tên vật phẩm cùng giá Kim Cương. <b>Lưu ý:</b> tính năng xem chi tiết vật phẩm đã bị tắt.'
       : currentLanguage === 'pt'
         ? 'Lista de itens da Prime Store. Selecione um servidor e uma edição para ver imagens, nomes originais e preços em Diamantes. <b>Atenção:</b> a visualização detalhada dos itens está desativada.'
         : 'Prime Store item list. Select a server and edition to view item images, original names and Diamond prices. <b>Note:</b> item detail viewing is disabled.';
@@ -830,7 +831,7 @@ async function loadItems(){
   }catch(error){
     if(error.name==='AbortError'||sequence!==requestSequence) return;
     console.error('[Prime Store]',error);
-    showError(`${t('retry')} (${error.message || 'Unknown API error'})`);
+    showError(t('retry'));
     retryTimer=setTimeout(loadItems,RETRY_INTERVAL);
   }
 }
@@ -855,3 +856,13 @@ scheduleRefresh();
 </script>
 </body>
 </html>
+</body>
+</html>
+
+duleRefresh();
+</script>
+</body>
+</html>
+</body>
+</html>
+
